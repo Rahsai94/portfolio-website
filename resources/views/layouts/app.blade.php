@@ -1,12 +1,30 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>My Portfolio</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
-    <div class="container">
-        @yield('content')
-    </div>
-</body>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>My Portfolio</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+
+        <!-- Styles -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="antialiased font-sans bg-gray-900 text-white">
+        <header class="p-4 bg-gray-800">
+            <nav class="container mx-auto flex justify-between">
+                <a href="/" class="text-xl font-bold">My Portfolio</a>
+                <div>
+                    <a href="/projects" class="px-4">Projects</a>
+                    <a href="/contact" class="px-4">Contact</a>
+                </div>
+            </nav>
+        </header>
+        <main class="container mx-auto p-4">
+            @yield('content')
+        </main>
+    </body>
 </html>
